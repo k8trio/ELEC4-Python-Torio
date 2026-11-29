@@ -19,22 +19,38 @@ def divide_numbers():
         # always runs
         print("Division attempt finished.")
  
-
+ 
+def open_file():
+    file_name = input("Enter file name: ")
+    try:
+        with open(file_name, "r") as file:
+            contents = file.read()
+    except FileNotFoundError:
+        print("Error: the file '" + file_name + "' was not found.")
+    else:
+        print("\n--- FILE CONTENTS ---")
+        print(contents)
+    finally:
+        print("File operation finished.")
+ 
  
 def main():
     while True:
         print("\n=== SAFE MENU PROGRAM ===")
         print("1. Divide two numbers")
-        print("2. Exit")
-        choice = input("Choose (1-2): ")
+        print("2. Open a file")
+        print("3. Exit")
+        choice = input("Choose (1-3): ")
  
         if choice == "1":
             divide_numbers()
         elif choice == "2":
+            open_file()
+        elif choice == "3":
             print("Goodbye!")
             break
         else:
-            print("Invalid choice. Please type 1 or 2.")
+            print("Invalid choice. Please type 1, 2, or 3.")
  
  
 main()
