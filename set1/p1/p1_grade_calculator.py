@@ -3,7 +3,7 @@
 # P1: Student Grade Calculator
 # November 29, 2026
  
-PASSING_AVERAGE = 75 
+PASSING_AVERAGE = 75        #global variable na gagamitin for validation kung pasado o hindi
  
 def enter_grades():
     """Ask for grades one by one and return them as a list."""
@@ -49,8 +49,8 @@ def get_status(average):
  
 def show_results(student_name, grades):
     """Print the results. Printing is done here, not in the computing functions."""
-    average = compute_average(grades)      # 'average' is a local variable
-    print("\n--- RESULTS FOR " + student_name.upper() + " ---")
+    average = compute_average(grades)      # 'average' = local variable 
+    print("\n--- Grade Results for " + student_name.upper() + " ---")
     print("Grades  :", grades)
     print("Average : " + str(round(average, 2)))
     print("Highest :", get_highest(grades))
@@ -69,7 +69,7 @@ def main():
         choice = input("Choose (1-3): ")
  
         if choice == "1":
-            student_name = input("Student name: ")
+            student_name = input("Name: ")
             grades = enter_grades()
         elif choice == "2":
             if len(grades) == 0:
@@ -77,7 +77,7 @@ def main():
             else:
                 show_results(student_name, grades)
         elif choice == "3":
-            print("Goodbye!")
+            print(" ")
             break
         else:
             print("Invalid choice. Please pick 1, 2, or 3.")
@@ -85,3 +85,8 @@ def main():
  
 main()
  
+# A local variable is created inside a function and can only be used there.
+# For example, 'average' inside show_results() disappears once the function ends. 
+# A global variable is created outside all functions, like
+# PASSING_AVERAGE at the top of this file, so every function can read it.
+# I used a global for the passing grade because get_status() needs it and it should stay the same everywhere in the program.
