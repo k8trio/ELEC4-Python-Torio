@@ -27,9 +27,7 @@ def get_lowest(grades):
     """Return the lowest grade."""
     return min(grades)
  
- 
-# This runs only when you run student_utils.py directly,
-# not when another file imports it.
+
 if __name__ == "__main__":
     test = [80, 90, 70]
     print("Testing module:", calculate_average(test))
