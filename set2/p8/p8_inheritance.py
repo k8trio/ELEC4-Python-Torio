@@ -41,4 +41,9 @@ people = [
  
 for person in people:
     person.introduce()      # each object uses its own version
- 
+
+# Inheritance: Student and Teacher inherit name, age, and introduce() from
+# Person, and use super().__init__() to reuse the parent's setup. Each child
+# adds its own attribute (course or subject). Polymorphism: the loop calls
+# introduce() on every object in the list, and each one prints a different
+# message because the child classes override the method.
