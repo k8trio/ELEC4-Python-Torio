@@ -39,6 +39,46 @@ def save_all(students):
                        + str(s["average"]) + "\n")
  
  
+def add_student(students):
+    student_id = input("Student ID: ").strip()
+    for s in students:
+        if s["id"] == student_id:
+            print("That ID already exists.")
+            return
+    name = input("Full name: ").strip()
+    course = input("Course/Section: ").strip()
+    try:
+        average = float(input("General average: "))
+    except ValueError:
+        print("Error: the average must be a number. Student not added.")
+        return
+    new_student = {"id": student_id, "name": name,
+                   "course": course, "average": average}
+    students.append(new_student)
+    # append mode adds one new line at the end of the file
+    with open(FILE_NAME, "a") as file:
+        file.write(student_id + "|" + name + "|" + course + "|"
+                   + str(average) + "\n")
+    print("Student saved.")
+ 
+ 
+def display_all(students):
+    if len(students) == 0:
+        print("No records yet.")
+        return
+    print("\nID        NAME                  COURSE/SECTION   AVERAGE")
+    for s in students:
+        print(s["id"].ljust(10) + s["name"].ljust(22)
+              + s["course"].ljust(17) + str(s["average"]))
+ 
+ 
+def search_by_id(students):
+    student_id = input("Enter ID to search: ").strip()
+    for s in students:
+        if s["id"] == student_id:
+            print("Found:", s["name"], "|", s["course"], "|", s["average"])
+            return
+    print("No student with that ID.")
  
  
 def update_student(students):
