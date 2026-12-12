@@ -73,4 +73,6 @@ s3.update_name("Pedro M. Reyes")
 s3.set_grade(85)        # valid
 s3.set_grade(150)       # invalid, will be rejected
 print("Pedro's grade is now:", s3.get_grade())
-
+ 
+print("\n=== AFTER UPDATE ===")
+section.list_students()
